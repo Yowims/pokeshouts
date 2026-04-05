@@ -7,13 +7,17 @@ import 'package:pokeshouts/Services/round_timer/round_timer_bloc.dart';
 import 'package:pokeshouts/Services/shout_manager/shout_manager_bloc.dart';
 import 'package:pokeshouts/Views/easy_mode.dart';
 import 'package:pokeshouts/Views/main_menu.dart';
-import 'package:pokeshouts/Views/test_pokemons.dart';
+import 'package:pokeshouts/features/test_pokemons/presentation/pages/test_pokemon_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pokeshouts/injection_container.dart';
 import 'package:pokeshouts/l10n/app_localizations.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
+  InjectionContainer.init();
+
   runApp(const PokeShoutsApp());
 }
 
