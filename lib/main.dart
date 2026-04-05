@@ -7,9 +7,9 @@ import 'package:pokeshouts/Services/round_timer/round_timer_bloc.dart';
 import 'package:pokeshouts/Services/shout_manager/shout_manager_bloc.dart';
 import 'package:pokeshouts/Views/easy_mode.dart';
 import 'package:pokeshouts/Views/main_menu.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:pokeshouts/Views/test_pokemons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pokeshouts/l10n/app_localizations.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
