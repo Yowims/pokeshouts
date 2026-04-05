@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pokeshouts/Views/Helpers/design_helper.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:pokeshouts/l10n/app_localizations.dart';
 
 class MainMenuPage extends StatefulWidget {
   const MainMenuPage({Key? key}) : super(key: key);

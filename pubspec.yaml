@@ -36,12 +36,12 @@ dependencies:
   cupertino_icons: ^1.0.2
   flutter_localizations: 
     sdk: flutter
-  intl: 0.18.1
+  intl: ^0.20.2
   http: ^1.2.0
   #audioplayers: ^5.2.1
   just_audio: ^0.9.36
   flutter_launcher_icons: ^0.13.1
-  flutter_bloc: ^8.1.6
+  flutter_bloc: ^9.1.1
   equatable: ^2.0.6
   flutter_svg: ^2.0.10+1
   sqflite: ^2.3.2

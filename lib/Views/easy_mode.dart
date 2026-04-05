@@ -9,7 +9,7 @@ import 'package:pokeshouts/Views/Components/poke_scaffold.dart';
 import 'package:pokeshouts/Views/Components/pokemon_choice_grid.dart';
 import 'package:pokeshouts/Views/Components/timer_indicator.dart';
 import 'package:pokeshouts/Views/Helpers/design_helper.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:pokeshouts/l10n/app_localizations.dart';
 
 class EasyModePage extends StatelessWidget {
   EasyModePage({Key? key}) : super(key: key);

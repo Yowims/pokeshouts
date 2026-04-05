@@ -4,7 +4,7 @@ import 'package:pokeshouts/Controllers/api_controller.dart';
 import 'package:pokeshouts/Models/pokemon.dart';
 import 'package:pokeshouts/Views/Components/waiting_indicator.dart';
 import 'package:pokeshouts/Views/Helpers/pokedex_helper.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:pokeshouts/l10n/app_localizations.dart';
 
 class TestPokemonPage extends StatefulWidget {
   const TestPokemonPage({Key? key}) : super(key: key);
