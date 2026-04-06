@@ -3,9 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokeshouts/Services/change_scale/change_scale_bloc.dart';
 import 'package:pokeshouts/Services/pokemon_loaded/pokemon_loaded_bloc.dart';
 import 'package:pokeshouts/Services/shout_manager/shout_manager_bloc.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
 
 class PlayableSoundPokeball extends StatelessWidget {
-  const PlayableSoundPokeball({super.key});
+  const PlayableSoundPokeball({super.key, required this.difficulty});
+
+  final Difficulty difficulty;
 
   void _changeScaleDown(BuildContext context) {
     context.read<ChangeScaleBloc>().add(ChangeScaleTriggerEvent());
@@ -32,15 +35,26 @@ class PlayableSoundPokeball extends StatelessWidget {
               return AnimatedScale(
                 scale: scaleState.scale,
                 duration: const Duration(milliseconds: 200),
-                child: Image.asset(
-                  "assets/images/pokeball.png",
-                  width: MediaQuery.of(context).size.width * 0.6,
-                ),
+                child: Image.asset(pickBallFromDifficulty(difficulty), width: MediaQuery.of(context).size.width * 0.6),
               );
             },
           ),
         );
       },
     );
+  }
+
+  String pickBallFromDifficulty(Difficulty difficulty) {
+    switch (difficulty) {
+      case Difficulty.easy:
+      case Difficulty.wow:
+        return "assets/images/pokeball.png";
+      case Difficulty.medium:
+        return "assets/images/superball.png";
+      case Difficulty.hard:
+        return "assets/images/ultraball.png";
+      case Difficulty.extreme:
+        return "assets/images/masterball.png";
+    }
   }
 }

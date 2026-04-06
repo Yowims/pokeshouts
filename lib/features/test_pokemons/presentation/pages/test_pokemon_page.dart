@@ -1,6 +1,8 @@
+import 'package:diacritic/diacritic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:pokeshouts/Models/pokemon.dart';
 import 'package:pokeshouts/Views/Components/waiting_indicator.dart';
 import 'package:pokeshouts/Views/Helpers/pokedex_helper.dart';
 import 'package:pokeshouts/features/test_pokemons/presentation/bloc/test_pokemons_bloc.dart';
@@ -40,14 +42,14 @@ class _TestPokemonPageState extends State<TestPokemonPage> {
                     suffixIcon: Icon(Icons.search),
                     border: OutlineInputBorder(borderSide: BorderSide()),
                   ),
-                  keyboardType: TextInputType.number,
                   onChanged: (value) {
-                    final int? index = int.tryParse(value);
+                    String pureValue = removeDiacritics(value).toLowerCase();
+                    final int? index = int.tryParse(pureValue);
                     if (index != null && index > PokedexHelper.pokedex.length) {
-                      value = "";
+                      pureValue = "";
                     }
 
-                    context.read<TestPokemonsBloc>().add(TestPokemonsSearchEvent(value: value));
+                    context.read<TestPokemonsBloc>().add(TestPokemonsSearchEvent(value: pureValue));
                   },
                 ),
               ),
@@ -59,7 +61,7 @@ class _TestPokemonPageState extends State<TestPokemonPage> {
                       itemCount: state.pokemonImages.length,
                       cacheExtent: 1500,
                       itemBuilder: (context, index) {
-                        final AssetImage pkmnImage = state.pokemonImages[index];
+                        final Pokemon pkmn = state.pokemonImages[index];
                         return Padding(
                           padding: const EdgeInsets.all(4),
                           child: Material(
@@ -68,11 +70,37 @@ class _TestPokemonPageState extends State<TestPokemonPage> {
                             color: Colors.grey.shade300,
                             child: InkWell(
                               onTap: () {
-                                print(pkmnImage.assetName);
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      title: Column(
+                                        children: [
+                                          Text(pkmn.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
+                                          const Divider(),
+                                        ],
+                                      ),
+                                      content: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Image.asset(pkmn.imageUrl),
+                                          IconButton(
+                                            onPressed: () async {
+                                              await audioPlugin.setAudioSource(AudioSource.uri(Uri.parse(pkmn.shoutUrl)));
+                                              await audioPlugin.play();
+                                              await audioPlugin.stop();
+                                            },
+                                            icon: const Icon(Icons.play_arrow_rounded, size: 48),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                );
                               },
                               child: Padding(
                                 padding: const EdgeInsets.all(4),
-                                child: Image(image: pkmnImage, fit: BoxFit.contain),
+                                child: Image.asset(pkmn.imageUrl, fit: BoxFit.contain),
                               ),
                             ),
                           ),

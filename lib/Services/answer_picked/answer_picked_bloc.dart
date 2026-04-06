@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:pokeshouts/Services/pokemon_loaded/pokemon_loaded_bloc.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
 
 part 'answer_picked_event.dart';
 part 'answer_picked_state.dart';
@@ -11,7 +12,7 @@ class AnswerPickedBloc extends Bloc<AnswerPickedEvent, AnswerPickedState> {
     on<OnRightAnswerPickedEvent>((event, emit) {
       score = event.score + 50;
       emit(AnswerGoodPickState());
-      pokemonLoadedBloc.add(OnPokemonLoadedRequestEvent());
+      pokemonLoadedBloc.add(OnPokemonLoadedRequestEvent(difficulty: event.difficulty));
       Future.delayed(const Duration(milliseconds: 200), () {
         add(const OnResetAnswerPickedEvent());
       });

@@ -10,7 +10,7 @@ abstract class TestPokemonsState extends Equatable {
 class TestPokemonsInitial extends TestPokemonsState {}
 
 class TestPokemonsLoadedState extends TestPokemonsState {
-  final List<AssetImage> pokemonImages;
+  final List<Pokemon> pokemonImages;
 
   const TestPokemonsLoadedState({required this.pokemonImages});
 

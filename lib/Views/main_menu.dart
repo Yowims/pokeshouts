@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pokeshouts/Views/Helpers/design_helper.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
 import 'package:pokeshouts/l10n/app_localizations.dart';
 
 class MainMenuPage extends StatefulWidget {
@@ -29,22 +30,12 @@ class _MainMenuPageState extends State<MainMenuPage> {
       3: AppLocalizations.of(context)!.extreme_mode,
     };
 
-    Map<int, String> routes = {
-      0: "/easy",
-      1: "/medium",
-      2: "/hard",
-      3: "/extreme",
-    };
+    Map<int, String> routes = {0: AppConf.easyModeRoute, 1: AppConf.mediumModeRoute, 2: AppConf.hardModeRoute, 3: AppConf.extremeModeRoute};
 
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).primaryColor,
-        flexibleSpace: SizedBox(
-          height: 150,
-          child: Center(
-            child: DesignHelper.titleText(),
-          ),
-        ),
+        flexibleSpace: SizedBox(height: 150, child: Center(child: DesignHelper.titleText())),
       ),
       body: Center(
         child: GridView.builder(
@@ -61,9 +52,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
                   showDialog(
                     context: context,
                     builder: ((_) {
-                      return AlertDialog(
-                        content: Text(AppLocalizations.of(context)!.coming_soon),
-                      );
+                      return AlertDialog(content: Text(AppLocalizations.of(context)!.coming_soon));
                     }),
                   );
                 }
@@ -71,10 +60,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
               child: Column(
                 children: [
                   Container(child: images[index]),
-                  Text(
-                    texts[index]!,
-                    style: DesignHelper.gridTextStyle(context),
-                  )
+                  Text(texts[index]!, style: DesignHelper.gridTextStyle(context)),
                 ],
               ),
             );
@@ -83,12 +69,9 @@ class _MainMenuPageState extends State<MainMenuPage> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Navigator.of(context).pushNamed('/test');
+          Navigator.of(context).pushNamed(AppConf.testPokemonsRoute);
         },
-        child: SvgPicture.asset(
-          "assets/images/Pokedex.svg",
-          semanticsLabel: "Pokedex Logo",
-        ),
+        child: SvgPicture.asset("assets/images/Pokedex.svg", semanticsLabel: "Pokedex Logo"),
       ),
     );
   }

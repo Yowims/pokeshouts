@@ -51,6 +51,7 @@ dependencies:
   bloc: ^9.2.0
   get_it: ^9.2.1
   dartz: ^0.10.1
+  diacritic: ^0.1.6
   #cancellation_token: ^1.6.1
 
 dev_dependencies:

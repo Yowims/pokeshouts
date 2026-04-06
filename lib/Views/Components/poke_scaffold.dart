@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pokeshouts/Services/round_timer/round_timer_bloc.dart';
 
 class PokeScaffold extends StatefulWidget {
   final PreferredSizeWidget? appBar;
@@ -39,6 +41,12 @@ class PokeScaffoldState extends State<PokeScaffold> {
   }
 
   @override
+  void deactivate() {
+    context.read<RoundTimerBloc>().add(ResetTimerEvent());
+    super.deactivate();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: widget.appBar,
@@ -56,6 +64,33 @@ class PokeScaffoldState extends State<PokeScaffold> {
                 ),
               );
             },
+          ),
+          Positioned(
+            top: 8,
+            right: 8,
+            child: BlocConsumer<RoundTimerBloc, RoundTimerState>(
+              listener: (context, state) {
+                if (state is TimerComplete) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    showDialog();
+                  });
+                }
+              },
+              builder: (context, state) {
+                if (state is TimerInitial) {
+                  if (context.mounted) {
+                    context.read<RoundTimerBloc>().add(const StartTimerEvent(60));
+                  }
+                }
+                if (state is TimerRunning) {
+                  return CircularProgressIndicator(value: state.progress);
+                } else if (state is TimerComplete) {
+                  return const CircularProgressIndicator(value: 0);
+                } else {
+                  return const CircularProgressIndicator(value: 1);
+                }
+              },
+            ),
           ),
           if (widget.dialog != null)
             Visibility(

@@ -3,9 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokeshouts/Services/answer_picked/answer_picked_bloc.dart';
 import 'package:pokeshouts/Services/pokemon_loaded/pokemon_loaded_bloc.dart';
 import 'package:pokeshouts/Views/Components/waiting_indicator.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
 
 class PokemonChoiceGrid extends StatelessWidget {
-  const PokemonChoiceGrid({super.key});
+  const PokemonChoiceGrid({super.key, required this.difficulty});
+
+  final Difficulty difficulty;
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +16,9 @@ class PokemonChoiceGrid extends StatelessWidget {
       builder: (context, state) {
         return Stack(
           children: [
-            const PokemonChoices(),
-            PokemonGoodChoiceWidget(
-              isVisible: state is AnswerGoodPickState,
-            ),
-            PokemonBadChoiceWidget(
-              isVisible: state is AnswerBadPickState,
-            ),
+            PokemonChoices(difficulty: difficulty),
+            PokemonGoodChoiceWidget(isVisible: state is AnswerGoodPickState),
+            PokemonBadChoiceWidget(isVisible: state is AnswerBadPickState),
           ],
         );
       },
@@ -28,16 +27,18 @@ class PokemonChoiceGrid extends StatelessWidget {
 }
 
 class PokemonChoices extends StatelessWidget {
-  const PokemonChoices({super.key});
+  const PokemonChoices({super.key, required this.difficulty});
 
-  void onChoiceMade(BuildContext context, int goodAnswerIndex, int selectedIndex) {
+  final Difficulty difficulty;
+
+  void onChoiceMade(BuildContext context, int goodAnswerIndex, int selectedIndex, Difficulty difficulty) {
     int actualScore = context.read<AnswerPickedBloc>().score;
     if (goodAnswerIndex == selectedIndex) {
       // Si le joueur tape sur la bonne case, on met un écran vert devant les choix et on passe au suivant
-      context.read<AnswerPickedBloc>().add(OnRightAnswerPickedEvent(score: actualScore));
+      context.read<AnswerPickedBloc>().add(OnRightAnswerPickedEvent(score: actualScore, difficulty: difficulty));
     } else {
       // Sinon on met un écran rouge devant les choix
-      context.read<AnswerPickedBloc>().add(OnWrongAnswerPickedEvent(score: actualScore));
+      context.read<AnswerPickedBloc>().add(OnWrongAnswerPickedEvent(score: actualScore, difficulty: difficulty));
     }
   }
 
@@ -56,17 +57,14 @@ class PokemonChoices extends StatelessWidget {
             itemBuilder: (context, index) {
               return GestureDetector(
                 onTap: () {
-                  onChoiceMade(context, state.result.goodAnswerIndex, index);
+                  onChoiceMade(context, state.result.goodAnswerIndex, index, difficulty);
                 },
                 child: Padding(
                   padding: const EdgeInsets.all(5),
                   child: SizedBox(
                     height: MediaQuery.of(context).size.height * 0.2,
                     width: MediaQuery.of(context).size.height * 0.2,
-                    child: FadeInImage(
-                      image: AssetImage(state.result.pokemonChoices[index].imageUrl),
-                      placeholder: const AssetImage('assets/images/waiting.gif'),
-                    ),
+                    child: FadeInImage(image: AssetImage(state.result.pokemonChoices[index].imageUrl), placeholder: const AssetImage('assets/images/waiting.gif')),
                   ),
                 ),
               );

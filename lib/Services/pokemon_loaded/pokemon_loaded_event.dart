@@ -7,4 +7,11 @@ sealed class PokemonLoadedEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class OnPokemonLoadedRequestEvent extends PokemonLoadedEvent {}
+class OnPokemonLoadedRequestEvent extends PokemonLoadedEvent {
+  final Difficulty difficulty;
+
+  const OnPokemonLoadedRequestEvent({required this.difficulty});
+
+  @override
+  List<Object?> get props => [difficulty];
+}

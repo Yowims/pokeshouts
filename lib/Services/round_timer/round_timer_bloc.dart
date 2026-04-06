@@ -11,6 +11,7 @@ class RoundTimerBloc extends Bloc<RoundTimerEvent, RoundTimerState> {
     on<StartTimerEvent>(_onStartTimer);
     on<TickEvent>(_onTick);
     on<StopTimerEvent>(_onStopTimer);
+    on<ResetTimerEvent>(_onResetTimer);
   }
 
   Timer? _timer; // Use to handle periodic ticks
@@ -35,15 +36,22 @@ class RoundTimerBloc extends Bloc<RoundTimerEvent, RoundTimerState> {
   }
 
   void _onTick(TickEvent event, Emitter<RoundTimerState> emit) {
-    emit(TimerRunning(
-      event.remainingTime,
-      event.remainingTime / event.totalDuration, // Progress as a fraction
-    ));
+    emit(
+      TimerRunning(
+        event.remainingTime,
+        event.remainingTime / event.totalDuration, // Progress as a fraction
+      ),
+    );
   }
 
   void _onStopTimer(StopTimerEvent event, Emitter<RoundTimerState> emit) {
     _timer?.cancel();
     emit(TimerComplete());
+  }
+
+  void _onResetTimer(ResetTimerEvent event, Emitter<RoundTimerState> emit) {
+    _timer?.cancel();
+    emit(TimerInitial());
   }
 
   @override

@@ -5,9 +5,8 @@ import 'package:pokeshouts/Services/change_scale/change_scale_bloc.dart';
 import 'package:pokeshouts/Services/pokemon_loaded/pokemon_loaded_bloc.dart';
 import 'package:pokeshouts/Services/round_timer/round_timer_bloc.dart';
 import 'package:pokeshouts/Services/shout_manager/shout_manager_bloc.dart';
-import 'package:pokeshouts/Views/easy_mode.dart';
-import 'package:pokeshouts/Views/main_menu.dart';
-import 'package:pokeshouts/features/test_pokemons/presentation/pages/test_pokemon_page.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
+import 'package:pokeshouts/conf/app_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokeshouts/injection_container.dart';
 import 'package:pokeshouts/l10n/app_localizations.dart';
@@ -40,12 +39,8 @@ class PokeShoutsApp extends StatelessWidget {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'PokemonWriting'),
-        initialRoute: '/',
-        routes: {
-          '/': (context) => const MainMenuPage(),
-          '/easy': (context) => EasyModePage(),
-          '/test': (context) => const TestPokemonPage(),
-        },
+        initialRoute: AppConf.homeRoute,
+        onGenerateRoute: AppRoute.onGenerateRoute,
       ),
     );
   }

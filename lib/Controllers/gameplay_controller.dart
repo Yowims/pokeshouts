@@ -3,11 +3,26 @@ import 'package:pokeshouts/Controllers/api_controller.dart';
 import 'package:pokeshouts/Models/pick_pokemon_result.dart';
 import 'package:pokeshouts/Models/pokemon.dart';
 import 'package:pokeshouts/Views/Helpers/pokedex_helper.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
 
 class GameplayController {
   static final ApiController apiController = ApiController();
 
-  static Future<PickPokemonResult> pickPokemons() async {
+  static int _pickPokedexRangeFromDifficulty(Difficulty difficulty) {
+    switch (difficulty) {
+      case Difficulty.easy:
+        return PokedexHelper.pokedex.length;
+      case Difficulty.medium:
+        return 809; // Melmetal, Soit fin 7G
+      case Difficulty.hard:
+        return 649; // Genesect, Soit fin 5G
+      case Difficulty.extreme:
+      case Difficulty.wow:
+        return 493; // Arceus, Soit fin 4G
+    }
+  }
+
+  static Future<PickPokemonResult> pickPokemons(Difficulty difficulty) async {
     List<Pokemon> pokemonChoices = [];
     int goodAnswerIndex = 0;
     String pokemonShout = "";
@@ -18,7 +33,7 @@ class GameplayController {
 
       // On itère dans une boucle infinie car il existe quelques entrées dans Poképédia (ex: Shifours et Wushours) qui n'ont pas de cri sur leur page
       while (true) {
-        var randomPokemonIndex = Random().nextInt(PokedexHelper.pokedex.length) + 1; // De 1 à 1025
+        var randomPokemonIndex = Random().nextInt(_pickPokedexRangeFromDifficulty(difficulty)) + 1; // De 1 à 1025
 
         // Si l'un de mes éléments dans le tableau des Pokémon a le même index que celui défini aléatoirement,
         // alors on relance l'aléatoire pour récupérer un autre index et ce jusqu'à ce qu'il soit différent
@@ -28,7 +43,7 @@ class GameplayController {
         }
 
         // On récupère les infos du pokémon depuis MediaWiki
-        pkmn = await apiController.getPokemonInfosAsync(randomPokemonIndex);
+        pkmn = await apiController.getPokemonInfosAsync(randomPokemonIndex, difficulty);
 
         // Si l'élément recherché ne contient pas de cri ou d'image, alors on repart dans la boucle pour relancer une nouvelle recherche
         if (pkmn.imageUrl == "" || pkmn.shoutUrl == "") {

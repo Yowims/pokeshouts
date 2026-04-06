@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:pokeshouts/Models/Pokepedia/pokepedia_image_dto.dart';
 import 'package:pokeshouts/Models/pokemon.dart';
 import 'package:pokeshouts/Views/Helpers/pokedex_helper.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
 
 class ApiController {
   final String _baseUrl = "https://www.pokepedia.fr/api.php";
@@ -29,7 +30,7 @@ class ApiController {
   //   throw Exception("Cri non trouvé, ou parsing échoué.");
   // }
 
-  Future<String> _getPokemonShoutUrlFromPokedexHelperAsync(int pkmnIndex, String game) async {
+  Future<String> _getPokemonShoutUrlFromPokedexHelperAsync(int pkmnIndex, String game, Difficulty difficulty) async {
     String pkmnIdStr = "";
     switch (pkmnIndex.toString().length) {
       case 1:
@@ -47,16 +48,16 @@ class ApiController {
         break;
     }
 
-    return "https://www.pokepedia.fr/Spécial:FilePath/Cri_${pkmnIdStr}_$game.ogg";
+    return "https://www.pokepedia.fr/Spécial:FilePath/Cri_${pkmnIdStr}_${difficulty == Difficulty.extreme ? 'DP' : game}.ogg";
   }
 
-  Future<Pokemon> getPokemonInfosAsync(int pkmnIndex) async {
+  Future<Pokemon> getPokemonInfosAsync(int pkmnIndex, Difficulty difficulty) async {
     PokedexValue pkmn = PokedexValue.fromJson(PokedexHelper.pokedex.entries.firstWhere((element) => element.key == pkmnIndex).value);
 
     //PokepediaImageDTO imageDTO = await _getPokemonImageAsync(pkmn.name);
-    String pokemonShoutUrl = await _getPokemonShoutUrlFromPokedexHelperAsync(pkmnIndex, pkmn.game);
+    String pokemonShoutUrl = await _getPokemonShoutUrlFromPokedexHelperAsync(pkmnIndex, pkmn.game, difficulty);
 
-    Pokemon pokemon = Pokemon(pkmnIndex, pkmn.name, 'assets/pokemons/${pkmn.name}.png', pokemonShoutUrl);
+    Pokemon pokemon = Pokemon(index: pkmnIndex, name: pkmn.name, imageUrl: 'assets/pokemons/${pkmn.name}.png', shoutUrl: pokemonShoutUrl);
     return pokemon;
   }
 

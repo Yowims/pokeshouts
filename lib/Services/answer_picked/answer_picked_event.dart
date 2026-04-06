@@ -9,18 +9,20 @@ sealed class AnswerPickedEvent extends Equatable {
 
 class OnRightAnswerPickedEvent extends AnswerPickedEvent {
   final int score;
-  const OnRightAnswerPickedEvent({required this.score});
+  final Difficulty difficulty;
+  const OnRightAnswerPickedEvent({required this.score, required this.difficulty});
 
   @override
-  List<Object> get props => [score];
+  List<Object> get props => [score, difficulty];
 }
 
 class OnWrongAnswerPickedEvent extends AnswerPickedEvent {
   final int score;
-  const OnWrongAnswerPickedEvent({required this.score});
+  final Difficulty difficulty;
+  const OnWrongAnswerPickedEvent({required this.score, required this.difficulty});
 
   @override
-  List<Object> get props => [score];
+  List<Object> get props => [score, difficulty];
 }
 
 class OnLeaveQuizEvent extends AnswerPickedEvent {
