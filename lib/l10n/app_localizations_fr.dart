@@ -12,13 +12,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get easy_mode => 'Facile';
 
   @override
+  String get easy_mode_desc_1 =>
+      'En mode Facile, une grille de 4 Pokémon parmi tout le Pokédex (9G max) s\'affiche sur l\'écran. Vous avez 60 secondes pour en deviner autant que possible, sans aucune pénalité.';
+
+  @override
+  String get easy_mode_desc_2 =>
+      'Vous pouvez appuyer sur la pokéball autant de fois que vous voulez pour rejouer le cri. Un mode donc orienté pour les débutants ou pour se mettre dans le bain. Bonne chance !';
+
+  @override
   String get medium_mode => 'Moyen';
+
+  @override
+  String get medium_mode_desc =>
+      'En mode Moyen, on corse un peu les choses : On enlève la 9G, et on ne peut rejouer le cri que 3 fois maximum par round. On se sent d\'attaque ?';
 
   @override
   String get hard_mode => 'Difficile';
 
   @override
+  String get hard_mode_desc =>
+      'On va encore plus loin avec le mode Difficile : Cette fois-ci on est limité jusqu\'à la 6G, et on ne peut rejouer le cri qu\'UNE seule fois par round ! Ça devient sérieux !';
+
+  @override
   String get extreme_mode => 'Extrême';
+
+  @override
+  String get extreme_mode_desc =>
+      'La plus grande difficulté connue : On est limité jusqu\'à la 4G, impossible de rejouer le cri, et les cris viennent des version Diamant et Perle !!! Un défi digne des rois !';
 
   @override
   String get whos_that_shout => 'Quel Pokémon fait ce cri?';
@@ -52,6 +72,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cancel => 'Annuler';
+
+  @override
+  String get ok => 'OK';
 
   @override
   String get pkmn_0001 => 'Bulbizarre';

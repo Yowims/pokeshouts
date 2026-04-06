@@ -6,3 +6,7 @@ abstract class GameEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
+class GameStartCountdownEvent extends GameEvent {}
+
+class GameFinishCountdownEvent extends GameEvent {}

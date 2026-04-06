@@ -12,13 +12,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get easy_mode => 'Easy';
 
   @override
+  String get easy_mode_desc_1 =>
+      'In Easy mode, a grid of 4 Pokemon among all available Pokedex (until 9G included) will be displayed on screen. You have 60 seconds to find as more Pokemon as possible, without any penalty.';
+
+  @override
+  String get easy_mode_desc_2 =>
+      'You can press the Pokeball as many times as you want to replay the shout. A mode oriented for beginners or to get the mindset. Good luck !';
+
+  @override
   String get medium_mode => 'Medium';
+
+  @override
+  String get medium_mode_desc =>
+      'In Medium mode, things are getting harder : 9G won\'t be available, and we can only replay the shout 3 times per round. Feeling ready ?';
 
   @override
   String get hard_mode => 'Hard';
 
   @override
+  String get hard_mode_desc =>
+      'Even more difficulty in Hard mode : This time you\'ll be limited to 6G max, and only ONE replay per round ! This is getting serious !';
+
+  @override
   String get extreme_mode => 'Extreme';
+
+  @override
+  String get extreme_mode_desc =>
+      'The most difficult mode : Pokemons are limited to 4G, you won\'t be able to replay the shout, and shouts are coming from Diamond & Pearl versions !!! The worthiest challenge !';
 
   @override
   String get whos_that_shout => 'Which Pokemon has this shout?';
@@ -52,6 +72,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get ok => 'OK';
 
   @override
   String get pkmn_0001 => 'Bulbasaur';

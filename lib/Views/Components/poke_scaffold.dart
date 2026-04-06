@@ -42,7 +42,7 @@ class PokeScaffoldState extends State<PokeScaffold> {
 
   @override
   void deactivate() {
-    context.read<RoundTimerBloc>().add(ResetTimerEvent());
+    context.read<RoundTimerBloc>().add(StopTimerEvent());
     super.deactivate();
   }
 
