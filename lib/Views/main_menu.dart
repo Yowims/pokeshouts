@@ -96,8 +96,12 @@ class _MainMenuPageState extends State<MainMenuPage> {
           title: Text(item.title),
           content: buildBodyFromDifficulty(context, item.difficulty),
           actions: [
-            ElevatedButton(onPressed: () => Navigator.of(context).pop(), child: Text(AppLocalizations.of(context)!.cancel)),
-            ElevatedButton(onPressed: () => Navigator.of(context).pushNamed(item.route), child: Text(AppLocalizations.of(context)!.ok)),
+            Center(
+              child: ElevatedButton(onPressed: () => Navigator.of(context).pushNamed(item.route), child: Text(AppLocalizations.of(context)!.start)),
+            ),
+            Center(
+              child: ElevatedButton(onPressed: () => Navigator.of(context).pop(), child: Text(AppLocalizations.of(context)!.cancel)),
+            ),
           ],
         );
       },
@@ -105,40 +109,45 @@ class _MainMenuPageState extends State<MainMenuPage> {
   }
 
   Widget buildBodyFromDifficulty(BuildContext context, Difficulty difficulty) {
-    if (difficulty == Difficulty.easy) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Expanded(
-            child: DefaultTabController(
-              length: 2,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const TabBar(tabs: [Icon(Icons.arrow_back_ios), Icon(Icons.arrow_forward_ios)]),
-                  Expanded(
-                    child: TabBarView(
-                      children: [
-                        Center(child: Text(AppLocalizations.of(context)!.easy_mode_desc_1)),
-                        Center(child: Text(AppLocalizations.of(context)!.easy_mode_desc_2)),
-                      ],
-                    ),
+    Widget child;
+    switch (difficulty) {
+      case Difficulty.easy:
+        child = Expanded(
+          child: DefaultTabController(
+            length: 2,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const TabBar(tabs: [Icon(Icons.arrow_back_ios), Icon(Icons.arrow_forward_ios)]),
+                Expanded(
+                  child: TabBarView(
+                    children: [
+                      Center(child: Text(AppLocalizations.of(context)!.easy_mode_desc_1)),
+                      Center(child: Text(AppLocalizations.of(context)!.easy_mode_desc_2)),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        ],
-      );
-    } else if (difficulty == Difficulty.medium) {
-      return Column(children: [Text(AppLocalizations.of(context)!.medium_mode_desc)]);
-    } else if (difficulty == Difficulty.hard) {
-      return Column(children: [Text(AppLocalizations.of(context)!.hard_mode_desc)]);
-    } else if (difficulty == Difficulty.extreme) {
-      return Column(children: [Text(AppLocalizations.of(context)!.extreme_mode_desc)]);
-    } else {
-      return const SizedBox.shrink();
+        );
+        break;
+
+      case Difficulty.medium:
+        child = Center(child: Text(AppLocalizations.of(context)!.medium_mode_desc));
+        break;
+      case Difficulty.hard:
+        child = Center(child: Text(AppLocalizations.of(context)!.hard_mode_desc));
+        break;
+      case Difficulty.extreme:
+        child = Center(child: Text(AppLocalizations.of(context)!.extreme_mode_desc));
+        break;
+      default:
+        child = const SizedBox.shrink();
+        break;
     }
+
+    return Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: .center, children: [child]);
   }
 }
 

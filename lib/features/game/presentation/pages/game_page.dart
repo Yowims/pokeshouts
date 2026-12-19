@@ -36,22 +36,22 @@ class GamePage extends StatelessWidget {
               showDialog(
                 context: context,
                 builder: (context) {
-                  return CupertinoAlertDialog(
+                  return AlertDialog(
                     title: Text(AppLocalizations.of(context)!.go_to_menu),
                     content: Text(AppLocalizations.of(context)!.lose_progress),
                     actions: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop(false);
+                        },
+                        child: Text(AppLocalizations.of(context)!.cancel),
+                      ),
                       TextButton(
                         onPressed: () {
                           context.read<AnswerPickedBloc>().add(const OnLeaveQuizEvent());
                           Navigator.of(context).popUntil((route) => route.isFirst);
                         },
                         child: const Text("OK"),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop(false);
-                        },
-                        child: Text(AppLocalizations.of(context)!.cancel),
                       ),
                     ],
                   );

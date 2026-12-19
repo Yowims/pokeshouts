@@ -77,6 +77,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ok => 'OK';
 
   @override
+  String get start => 'Commencer';
+
+  @override
   String get pkmn_0001 => 'Bulbizarre';
 
   @override
