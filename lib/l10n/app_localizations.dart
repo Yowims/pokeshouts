@@ -63,7 +63,7 @@ import 'app_localizations_fr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr')
+    Locale('fr'),
   ];
 
   /// No description provided for @easy_mode.
@@ -104,11 +104,29 @@ abstract class AppLocalizations {
   /// **'Easy'**
   String get easy_mode;
 
+  /// No description provided for @easy_mode_desc_1.
+  ///
+  /// In en, this message translates to:
+  /// **'In Easy mode, a grid of 4 Pokemon among all available Pokedex (until 9G included) will be displayed on screen. You have 60 seconds to find as more Pokemon as possible, without any penalty.'**
+  String get easy_mode_desc_1;
+
+  /// No description provided for @easy_mode_desc_2.
+  ///
+  /// In en, this message translates to:
+  /// **'You can press the Pokeball as many times as you want to replay the shout. A mode oriented for beginners or to get the mindset. Good luck !'**
+  String get easy_mode_desc_2;
+
   /// No description provided for @medium_mode.
   ///
   /// In en, this message translates to:
   /// **'Medium'**
   String get medium_mode;
+
+  /// No description provided for @medium_mode_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'In Medium mode, things are getting harder : 9G won\'t be available, and we can only replay the shout 3 times per round. Feeling ready ?'**
+  String get medium_mode_desc;
 
   /// No description provided for @hard_mode.
   ///
@@ -116,11 +134,23 @@ abstract class AppLocalizations {
   /// **'Hard'**
   String get hard_mode;
 
+  /// No description provided for @hard_mode_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Even more difficulty in Hard mode : This time you\'ll be limited to 6G max, and only ONE replay per round ! This is getting serious !'**
+  String get hard_mode_desc;
+
   /// No description provided for @extreme_mode.
   ///
   /// In en, this message translates to:
   /// **'Extreme'**
   String get extreme_mode;
+
+  /// No description provided for @extreme_mode_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'The most difficult mode : Pokemons are limited to 4G, you won\'t be able to replay the shout, and shouts are coming from Diamond & Pearl versions !!! The worthiest challenge !'**
+  String get extreme_mode_desc;
 
   /// No description provided for @whos_that_shout.
   ///
@@ -181,6 +211,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
 
   /// No description provided for @pkmn_0001.
   ///
@@ -6360,8 +6402,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

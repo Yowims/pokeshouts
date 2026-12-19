@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.2.2 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -48,6 +48,10 @@ dependencies:
   path: ^1.8.3
   cached_network_image: ^3.3.1
   flutter_cache_manager: ^3.3.1
+  bloc: ^9.2.0
+  get_it: ^9.2.1
+  dartz: ^0.10.1
+  diacritic: ^0.1.6
   #cancellation_token: ^1.6.1
 
 dev_dependencies:
@@ -79,6 +83,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
+    - assets/pokemons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

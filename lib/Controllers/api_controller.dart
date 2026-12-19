@@ -3,38 +3,11 @@ import 'package:http/http.dart' as http;
 import 'package:pokeshouts/Models/Pokepedia/pokepedia_image_dto.dart';
 import 'package:pokeshouts/Models/pokemon.dart';
 import 'package:pokeshouts/Views/Helpers/pokedex_helper.dart';
+import 'package:pokeshouts/conf/app_conf.dart';
 
 class ApiController {
   final String _baseUrl = "https://www.pokepedia.fr/api.php";
   int attempts = 0;
-
-  Future<PokepediaImageDTO> _getPokemonImageAsync(String pkmnName) async {
-    try {
-      http.Response response = await http.get(Uri.parse("$_baseUrl?action=query&prop=pageimages&titles=$pkmnName&format=json&pithumbsize=500"));
-
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final pages = data['query']['pages'];
-        final pageKey = pages.keys.first;
-        final page = pages[pageKey];
-
-        if (page.containsKey('thumbnail')) {
-          return PokepediaImageDTO.fromJson(page['thumbnail']);
-        }
-      }
-
-      throw Exception("Image non trouvée, ou parsing échoué.");
-    } catch (e) {
-      attempts++;
-      if (attempts <= 3) {
-        PokepediaImageDTO dto = await _getPokemonImageAsync(pkmnName);
-        return dto;
-      } else {
-        attempts = 0;
-        throw Exception("Image non trouvée, ou parsing échoué.");
-      }
-    }
-  }
 
   /// Méthode pour récupérer le cri de Pokmon depuis MediaWiki
   /// => Méthode pas fiable, les fichiers OGG sont pas toujours présents dans les retours MediaWiki,
@@ -57,7 +30,7 @@ class ApiController {
   //   throw Exception("Cri non trouvé, ou parsing échoué.");
   // }
 
-  Future<String> _getPokemonShoutUrlFromPokedexHelperAsync(int pkmnIndex, String game) async {
+  Future<String> _getPokemonShoutUrlFromPokedexHelperAsync(int pkmnIndex, String game, Difficulty difficulty) async {
     String pkmnIdStr = "";
     switch (pkmnIndex.toString().length) {
       case 1:
@@ -75,16 +48,16 @@ class ApiController {
         break;
     }
 
-    return "https://www.pokepedia.fr/Spécial:FilePath/Cri_${pkmnIdStr}_$game.ogg";
+    return "https://www.pokepedia.fr/Spécial:FilePath/Cri_${pkmnIdStr}_${difficulty == Difficulty.extreme ? 'DP' : game}.ogg";
   }
 
-  Future<Pokemon> getPokemonInfosAsync(int pkmnIndex) async {
+  Future<Pokemon> getPokemonInfosAsync(int pkmnIndex, Difficulty difficulty) async {
     PokedexValue pkmn = PokedexValue.fromJson(PokedexHelper.pokedex.entries.firstWhere((element) => element.key == pkmnIndex).value);
 
-    PokepediaImageDTO imageDTO = await _getPokemonImageAsync(pkmn.name);
-    String pokemonShoutUrl = await _getPokemonShoutUrlFromPokedexHelperAsync(pkmnIndex, pkmn.game);
+    //PokepediaImageDTO imageDTO = await _getPokemonImageAsync(pkmn.name);
+    String pokemonShoutUrl = await _getPokemonShoutUrlFromPokedexHelperAsync(pkmnIndex, pkmn.game, difficulty);
 
-    Pokemon pokemon = Pokemon(pkmnIndex, pkmn.name, imageDTO.source, pokemonShoutUrl);
+    Pokemon pokemon = Pokemon(index: pkmnIndex, name: pkmn.name, imageUrl: 'assets/pokemons/${pkmn.name}.png', shoutUrl: pokemonShoutUrl);
     return pokemon;
   }
 

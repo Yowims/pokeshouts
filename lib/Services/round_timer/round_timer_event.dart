@@ -26,3 +26,5 @@ class TickEvent extends RoundTimerEvent {
 }
 
 class StopTimerEvent extends RoundTimerEvent {}
+
+class ResetTimerEvent extends RoundTimerEvent {}

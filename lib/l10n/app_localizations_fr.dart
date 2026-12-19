@@ -12,13 +12,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get easy_mode => 'Facile';
 
   @override
+  String get easy_mode_desc_1 =>
+      'En mode Facile, une grille de 4 Pokémon parmi tout le Pokédex (9G max) s\'affiche sur l\'écran. Vous avez 60 secondes pour en deviner autant que possible, sans aucune pénalité.';
+
+  @override
+  String get easy_mode_desc_2 =>
+      'Vous pouvez appuyer sur la pokéball autant de fois que vous voulez pour rejouer le cri. Un mode donc orienté pour les débutants ou pour se mettre dans le bain. Bonne chance !';
+
+  @override
   String get medium_mode => 'Moyen';
+
+  @override
+  String get medium_mode_desc =>
+      'En mode Moyen, on corse un peu les choses : On enlève la 9G, et on ne peut rejouer le cri que 3 fois maximum par round. On se sent d\'attaque ?';
 
   @override
   String get hard_mode => 'Difficile';
 
   @override
+  String get hard_mode_desc =>
+      'On va encore plus loin avec le mode Difficile : Cette fois-ci on est limité jusqu\'à la 6G, et on ne peut rejouer le cri qu\'UNE seule fois par round ! Ça devient sérieux !';
+
+  @override
   String get extreme_mode => 'Extrême';
+
+  @override
+  String get extreme_mode_desc =>
+      'La plus grande difficulté connue : On est limité jusqu\'à la 4G, impossible de rejouer le cri, et les cris viennent des version Diamant et Perle !!! Un défi digne des rois !';
 
   @override
   String get whos_that_shout => 'Quel Pokémon fait ce cri?';
@@ -52,6 +72,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cancel => 'Annuler';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get start => 'Commencer';
 
   @override
   String get pkmn_0001 => 'Bulbizarre';
@@ -138,7 +164,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0028 => 'Sablaireau';
 
   @override
-  String get pkmn_0029 => 'Nidoran ?';
+  String get pkmn_0029 => 'Nidoran♀';
 
   @override
   String get pkmn_0030 => 'Nidorina';
@@ -147,7 +173,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0031 => 'Nidoqueen';
 
   @override
-  String get pkmn_0032 => 'Nidoran ?';
+  String get pkmn_0032 => 'Nidoran♂';
 
   @override
   String get pkmn_0033 => 'Nidorino';
@@ -354,7 +380,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0100 => 'Voltorbe';
 
   @override
-  String get pkmn_0101 => 'Electrode';
+  String get pkmn_0101 => 'Électrode';
 
   @override
   String get pkmn_0102 => 'Noeunoeuf';
@@ -417,7 +443,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0121 => 'Staross';
 
   @override
-  String get pkmn_0122 => 'M.Mime';
+  String get pkmn_0122 => 'M. Mime';
 
   @override
   String get pkmn_0123 => 'Insécateur';
@@ -426,7 +452,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0124 => 'Lippoutou';
 
   @override
-  String get pkmn_0125 => 'Elektek';
+  String get pkmn_0125 => 'Élektek';
 
   @override
   String get pkmn_0126 => 'Magmar';
@@ -444,13 +470,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0130 => 'Léviator';
 
   @override
-  String get pkmn_0131 => 'Locklass';
+  String get pkmn_0131 => 'Lokhlass';
 
   @override
   String get pkmn_0132 => 'Métamorph';
 
   @override
-  String get pkmn_0133 => 'Evoli';
+  String get pkmn_0133 => 'Évoli';
 
   @override
   String get pkmn_0134 => 'Aquali';
@@ -486,7 +512,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0144 => 'Artikodin';
 
   @override
-  String get pkmn_0145 => 'Electhor';
+  String get pkmn_0145 => 'Électhor';
 
   @override
   String get pkmn_0146 => 'Sulfura';
@@ -759,7 +785,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0235 => 'Queulorior';
 
   @override
-  String get pkmn_0236 => 'Débugant';
+  String get pkmn_0236 => 'Debugant';
 
   @override
   String get pkmn_0237 => 'Kapoera';
@@ -768,7 +794,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0238 => 'Lippouti';
 
   @override
-  String get pkmn_0239 => 'Elekid';
+  String get pkmn_0239 => 'Élekid';
 
   @override
   String get pkmn_0240 => 'Magby';
@@ -918,7 +944,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0288 => 'Vigoroth';
 
   @override
-  String get pkmn_0289 => 'Manoflèmit';
+  String get pkmn_0289 => 'Monaflèmit';
 
   @override
   String get pkmn_0290 => 'Ningale';
@@ -960,7 +986,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0302 => 'Ténéfix';
 
   @override
-  String get pkmn_0303 => 'Mystibule';
+  String get pkmn_0303 => 'Mysdibule';
 
   @override
   String get pkmn_0304 => 'Galekid';
@@ -1044,7 +1070,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0330 => 'Libégon';
 
   @override
-  String get pkmn_0331 => 'Cacnéa';
+  String get pkmn_0331 => 'Cacnea';
 
   @override
   String get pkmn_0332 => 'Cacturne';
@@ -1074,7 +1100,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0340 => 'Barbicha';
 
   @override
-  String get pkmn_0341 => 'Ecrapince';
+  String get pkmn_0341 => 'Écrapince';
 
   @override
   String get pkmn_0342 => 'Colhomard';
@@ -1125,7 +1151,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0357 => 'Tropius';
 
   @override
-  String get pkmn_0358 => 'Eoko';
+  String get pkmn_0358 => 'Éoko';
 
   @override
   String get pkmn_0359 => 'Absol';
@@ -1239,13 +1265,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0395 => 'Pingoléon';
 
   @override
-  String get pkmn_0396 => 'Etourmi';
+  String get pkmn_0396 => 'Étourmi';
 
   @override
-  String get pkmn_0397 => 'Etourvol';
+  String get pkmn_0397 => 'Étourvol';
 
   @override
-  String get pkmn_0398 => 'Etouraptor';
+  String get pkmn_0398 => 'Étouraptor';
 
   @override
   String get pkmn_0399 => 'Keunotor';
@@ -1419,7 +1445,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0455 => 'Vortente';
 
   @override
-  String get pkmn_0456 => 'Ecayon';
+  String get pkmn_0456 => 'Écayon';
 
   @override
   String get pkmn_0457 => 'Luminéon';
@@ -1449,7 +1475,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0465 => 'Bouldeneu';
 
   @override
-  String get pkmn_0466 => 'Elekable';
+  String get pkmn_0466 => 'Élekable';
 
   @override
   String get pkmn_0467 => 'Maganon';
@@ -1617,7 +1643,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0521 => 'Déflaisan';
 
   @override
-  String get pkmn_0522 => 'Zébiron';
+  String get pkmn_0522 => 'Zébibron';
 
   @override
   String get pkmn_0523 => 'Zéblitz';
@@ -1644,7 +1670,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0530 => 'Minotaupe';
 
   @override
-  String get pkmn_0531 => 'Nanméouie';
+  String get pkmn_0531 => 'Nanméouïe';
 
   @override
   String get pkmn_0532 => 'Charpenti';
@@ -1809,7 +1835,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0585 => 'Vivaldaim';
 
   @override
-  String get pkmn_0586 => 'Haidaim';
+  String get pkmn_0586 => 'Haydaim';
 
   @override
   String get pkmn_0587 => 'Emolga';
@@ -1884,7 +1910,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0610 => 'Coupenotte';
 
   @override
-  String get pkmn_0611 => 'Insisache';
+  String get pkmn_0611 => 'Incisache';
 
   @override
   String get pkmn_0612 => 'Tranchodon';
@@ -1950,7 +1976,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0632 => 'Fermite';
 
   @override
-  String get pkmn_0633 => 'Salochi';
+  String get pkmn_0633 => 'Solochi';
 
   @override
   String get pkmn_0634 => 'Diamat';
@@ -1989,7 +2015,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0645 => 'Démétéros';
 
   @override
-  String get pkmn_0646 => 'Kuyrem';
+  String get pkmn_0646 => 'Kyurem';
 
   @override
   String get pkmn_0647 => 'Keldeo';
@@ -2184,7 +2210,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0710 => 'Pitrouille';
 
   @override
-  String get pkmn_0711 => 'Bansuitrouye';
+  String get pkmn_0711 => 'Banshitrouye';
 
   @override
   String get pkmn_0712 => 'Grelaçon';
@@ -2349,7 +2375,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0765 => 'Gouroutan';
 
   @override
-  String get pkmn_0766 => 'Quatermac';
+  String get pkmn_0766 => 'Quartermac';
 
   @override
   String get pkmn_0767 => 'Sovkipou';
@@ -2400,10 +2426,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pkmn_0782 => 'Bébécaille';
 
   @override
-  String get pkmn_0783 => 'Ecaïd';
+  String get pkmn_0783 => 'Écaïd';
 
   @override
-  String get pkmn_0784 => 'Ekaïser';
+  String get pkmn_0784 => 'Ékaïser';
 
   @override
   String get pkmn_0785 => 'Tokorico';
